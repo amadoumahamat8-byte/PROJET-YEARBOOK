@@ -1,0 +1,142 @@
+DOCUMENTATION TECHNIQUE - PROJET YEARBOOK
+Auteur : MAHAMAT AMADOU
+
+          1. Architecture générale du code
+
+Le programme est structuré en plusieurs sous-programmes (fonctions) qui se chargent chacun d’une partie précise du projet.
+Voici la structure :
+
+- main() : fonction principale qui orchestre tout le projet.
+
+- lire_fichier_promo() : lit le fichier CSV contenant les informations des étudiants.
+
+- creer_page_garde() : crée la première page du yearbook (page de garde).
+
+- creer_page_photo_groupe() : insère la photo de groupe en page 2.
+
+- creer_pages_etudiants() : génère toutes les pages d’étudiants (photos, noms, citations, badges...).
+
+- mon_algo_flou() : applique un flou personnalisé sur une image.
+
+- mon_algo_resize() : redimensionne une image selon une méthode faite à la main (sans fonctions automatiques).
+
+- sauvegarder_pdf() : enregistre toutes les pages en un seul fichier PDF.
+
+L’ensemble du programme utilise la librairie Pillow (PIL) pour manipuler les images.
+
+            2. Rôle de chaque sous-programme
+
+🔹 mon_algo_flou(img)
+
+Cet algorithme applique un flou moyen sur une image.
+Pour chaque pixel, il calcule la moyenne des 9 pixels voisins (3x3) afin d’obtenir un effet de flou.
+Il est utilisé lorsque l’étudiant a le champ “Floutage = true” dans le fichier CSV.
+
+🔹 mon_algo_resize(img, nouv_lg, nouv_ht)
+
+Cet algorithme redimensionne une image sans utiliser les fonctions automatiques de Pillow.
+Pour chaque pixel de la nouvelle image, il récupère la couleur correspondante dans l’image d’origine selon un ratio horizontal et vertical.
+
+🔹 lire_fichier_promo(chemin_csv)
+
+Lit le fichier CSV qui contient les données de la promotion :
+ID, prénom, nom, rôle (délégué ou non) et besoin de floutage.
+Les informations sont stockées dans une liste de dictionnaires.
+
+🔹 creer_page_garde(lg, ht, chemin_logo, titre)
+
+Crée la page de couverture du Yearbook avec :
+Un fond coloré (violet foncé)
+Le logo de l’école centré
+Le titre principal  "Bachelor 1 - SUPINFO - 2025-2026"
+
+🔹 creer_page_photo_groupe(lg, ht, chemin_photo)
+
+Insère une photo de groupe centrée sur la page avec ajustement de taille.
+L’image est redimensionnée proportionnellement avec la méthode Image.LANCZOS.
+
+🔹 creer_pages_etudiants(promo, lg, ht)
+
+Crée toutes les pages contenant les étudiants :
+2 rangées de 5 photos par page
+Nom et citation sous chaque photo
+Badge spécial si l’étudiant est délégué ou suppléant
+Gestion automatique des pages multiples
+
+🔹 sauvegarder_pdf(liste_pages, nom_fichier)
+
+Regroupe toutes les pages créées et enregistre le tout en un seul fichier PDF (yearbook.pdf).
+
+            3. Fonctionnement des algorithmes
+
+        J'ai bien développé les deux algorithmes demandés. Pour le rendu final,
+     j'ai utilisé les fonctions de Pillow car le résultat était de meilleure qualité, comme l'énoncé le permettait.
+
+🧮 Algorithme de floutage
+
+Pour chaque pixel (x, y) :
+
+1. Récupère les 9 pixels autour (carré de 3x3)
+
+2. Calcule la moyenne de leurs composantes R, G et B
+
+3. Place cette couleur moyenne dans la nouvelle image
+
+➡ Résultat : une image adoucie et légèrement floue.
+
+📏 Algorithme de redimensionnement
+
+1. Calcule les rapports entre les dimensions d’origine et celles voulues :
+
+ratio_x = largeur_originale / nouvelle_largeur
+ratio_y = hauteur_originale / nouvelle_hauteur
+
+2. Pour chaque pixel de la nouvelle image, détermine la position correspondante dans l’image d’origine.
+
+3. Copie la couleur correspondante.
+
+➡ Résultat : image redimensionnée sans déformation majeure.
+
+           4. Librairie Pillow – commandes clés utilisées
+
+Commande	           Description
+
+1- Image.open()	  :    Ouvre une image
+
+2- Image.new()	   :    Crée une image vide
+
+3- ImageDraw.Draw() : 	Permet de dessiner sur une image (texte, formes...)
+
+4- ImageFont.truetype() :  	Charge une police d’écriture (ici arial.ttf)
+
+5- ImageFilter.BoxBlur() :	Applique un flou sur une image
+
+6- Image.resize()	    :    Redimensionne une image
+
+7- Image.LANCZOS	   :      Méthode de haute qualité pour redimensionner
+
+8- Image.save()	       :       Enregistre une image (ou un ensemble d’images en PDF)
+
+9- draw.text()         :     	Écrit du texte sur l’image
+
+10- draw.rectangle()	:      Dessine un rectangle (utilisé pour les cadres vides)
+
+           5. Images et polices d’écriture utilisées
+
+Images :
+
+Logo de l’école : ressources/logo/SUPINFO_LOGO_BLANC.png
+
+Photo de groupe : data/photoClasse.png
+
+Badges : ressources/badge_delegue.png, ressources/badge_suppleant.png
+
+Photos individuelles des étudiants : data/images/ID.jpeg
+
+Police d’écriture :
+
+arial.ttf copiée dans le dossier ressources/
+
+Utilisée pour le titre, les noms et les citations
+
+Si elle est absente, la police par défaut de Pillow est utilisée
